@@ -1,0 +1,128 @@
+.background {
+  position: fixed; /* stays put while the gallery page scrolls */
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(88, 28, 135, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse at 10% 90%, rgba(76, 29, 149, 0.28) 0%, transparent 45%),
+    linear-gradient(135deg, #060310, #130824 50%, #080412);
+}
+
+/* ---------- Nebula clouds ---------- */
+
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.nebulaOne {
+  width: 55vw;
+  height: 55vw;
+  top: -15%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.45), transparent 70%);
+  animation: drift 28s ease-in-out infinite alternate;
+}
+
+.nebulaTwo {
+  width: 50vw;
+  height: 50vw;
+  bottom: -20%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.30), transparent 70%);
+  animation: drift 34s ease-in-out infinite alternate-reverse;
+}
+
+.nebulaThree {
+  width: 40vw;
+  height: 40vw;
+  top: 35%;
+  left: 40%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.28), transparent 70%);
+  animation: drift 40s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(40px, 30px) scale(1.15); }
+}
+
+/* ---------- Stars ---------- */
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--color, #fff);
+  box-shadow: 0 0 6px 1px var(--color, #fff);
+  opacity: 0.3;
+  animation: twinkle var(--duration, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.5); }
+}
+
+/* bigger stars with a four-point sparkle */
+.starBig {
+  box-shadow: 0 0 12px 2px var(--color, #fff);
+}
+
+.starBig::before,
+.starBig::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: linear-gradient(90deg, transparent, var(--color, #fff), transparent);
+  transform: translate(-50%, -50%);
+}
+
+.starBig::before { width: 700%; height: 1px; }
+
+.starBig::after {
+  width: 1px;
+  height: 700%;
+  background: linear-gradient(180deg, transparent, var(--color, #fff), transparent);
+}
+
+/* ---------- Shooting stars ---------- */
+
+.shooting {
+  position: absolute;
+  width: 140px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff);
+  opacity: 0;
+  animation: shoot var(--cycle, 10s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes shoot {
+  0%   { opacity: 0; transform: rotate(32deg) translateX(0); }
+  2%   { opacity: 1; }
+  10%  { opacity: 0; transform: rotate(32deg) translateX(520px); }
+  100% { opacity: 0; transform: rotate(32deg) translateX(520px); }
+}
+
+/* ---------- Vignette (draws the eye to the centre) ---------- */
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(4, 2, 10, 0.75) 100%);
+}
+
+/* ---------- Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .nebula, .shooting {
+    animation: none;
+  }
+  .shooting { display: none; }
+}

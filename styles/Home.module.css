@@ -1,0 +1,15 @@
+.main {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #080412; /* fallback so white text is always readable */
+}
+
+.background {
+  position: fixed;   /* was: absolute */
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  /* ...rest unchanged */
+}
